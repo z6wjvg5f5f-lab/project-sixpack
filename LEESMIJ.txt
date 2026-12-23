@@ -1,0 +1,8 @@
+PROJECT SIXPACK 2.0 — installatie
+1. Maak gratis een GitHub-account aan op github.com.
+2. Maak een nieuwe openbare repository, bijvoorbeeld project-sixpack. Upload alle bestanden uit deze ZIP (niet de ZIP zelf) naar de hoofdmap. Commit changes.
+3. Open Settings > Pages. Kies Deploy from a branch, main, / (root), Save. Wacht tot GitHub de HTTPS-link toont.
+4. Open die link op je iPhone in Safari. Deel > Zet op beginscherm > Voeg toe.
+5. Start een training, zet de camera aan en geef toestemming. De eerste AI-download vereist internet. Bij problemen gebruik je de handmatige teller.
+
+De openbare repository bevat alleen appcode en een algemeen beginnersprofiel; pas geen persoonlijke gegevens in de openbare broncode aan. Metingen worden lokaal bewaard, niet naar GitHub gestuurd. Exporteer regelmatig een backup. De app kan offline openen na caching; AI-model en YouTube vereisen mogelijk internet. YouTube kan de camera onderbreken wanneer je van app wisselt. Stem en muziek tegelijk zijn niet gegarandeerd. Camera wordt gestopt bij verlaten van de app. AI telt squat, shoulder press en bridge op basis van gewrichtshoeken; andere oefeningen zijn handmatig. Dit is geen medische houdingscontrole. De code is syntactisch gecontroleerd, niet op een echte iPhone of met live model getest. De opbouw is bewust conservatief: maximaal twee sets, vanaf week 5 zelf geleidelijk weerstand verhogen indien pijnvrij en voldoende reserve. De timer is een richttijd, geen opdracht om sneller te bewegen. Bij toenemende pijn stoppen.
