@@ -1,10 +1,28 @@
-PROJECT SIXPACK 2.1 – TUNTURI EDITION
-UPDATE ZONDER LOVABLE
-1. Maak eerst een export in je bestaande app (Persoonlijke gegevens > Exporteer voortgang).
-2. Open dezelfde GitHub repository en upload alle bestanden in dit pakket naar dezelfde map als index.html. Commit de wijzigingen. Behoud repository, branch en websiteadres; maak geen nieuwe repository.
-3. Wacht tot GitHub Pages de nieuwe commit heeft verwerkt. Sluit de webapp en open opnieuw terwijl je online bent. De kop toont 2.1 TUNTURI EDITION. Zo nodig open je het adres opnieuw in Safari. Wis websitegegevens niet: daarmee kan je je voortgang kwijtraken.
-4. Test camera, stem, timer en herhalingsteller op je eigen iPhone. Camera vereist HTTPS, toestemming en internet voor het eerste laden van het AI-model.
-De bestaande opslagkeys sixpack-history en sixpack-measure blijven gelijk. Oude sessies zonder block worden als blok 1 gelezen. Opslag is browser-/apparaatgebonden; Safari en geïnstalleerde PWA kunnen verschillende opslag hebben. De export is een leesbare backup (geen importfunctie).
-Tunturi calculator: standaard 2 x 1,25 kg en 4 x 1,5 / 2 / 2,5 kg. Controleer je eigen voorraad. Weeg de lege opstelling incl. sluitingen; voer het juiste gewicht in. De calculator geeft een combinatie op of onder het doel en controleert aantallen, maar niet draagvermogen, fysieke pasvorm of veilige uitvoering. Volg de handleiding.
-Lichte modus: één ronde, minder herhalingen, max. 20 minuten, geen verplichte gewichten. Stop bij toenemende of uitstralende pijn. AI is geen medische beoordeling. Bij 36 afgeronde sessies kun je na evaluatie een nieuw blok starten. Geen automatische verhoging zonder jouw beoordeling.
-Geen betaalde diensten, geen database. MediaPipe model wordt extern geladen; beelden worden niet geüpload door de app. YouTube opent extern. Gelijktijdige muziek is afhankelijk van iOS.
+PROJECT SIXPACK 3.0 – PERSONAL LIFESTYLE COACH
+Startdatum: 26 december 2026. Zonder Lovable, geen betaalde server.
+
+UPDATE VAN JE BESTAANDE SITE
+1. Exporteer eerst de voortgang in versie 2.1 (Persoonlijke gegevens > Exporteer voortgang).
+2. Pak de zip uit. Upload ALLE appbestanden naar dezelfde bestaande GitHub-repository project-sixpack, dezelfde map/branch. Gebruik Add file > Upload files > Commit changes. Maak geen nieuwe repository. .nojekyll is verborgen (Cmd+Shift+punt in Finder); dit bestand staat al in je oude repository.
+3. Open na de Pages-deployment dezelfde URL opnieuw: https://z6wjvg5f5f-lab.github.io/project-sixpack/. De kop toont 3.0 LIFESTYLE COACH. Sluit de PWA volledig af en open opnieuw terwijl je online bent. Wis géén websitegegevens: daarmee kun je voortgang verliezen.
+4. Bewaar een nieuwe volledige export via Resultaten. Bestaande opslagkeys zijn behouden; een export is een backupbestand, geen herstel/importfunctie. Safari en geïnstalleerde PWA kunnen verschillende opslag hebben.
+5. Test Week 0, timer, AI-camera en Nederlandse stem op je iPhone. Camera vereist HTTPS, toestemming en internet voor het eerste laden van MediaPipe. AI is geen medische beoordeling. Stop bij toenemende of uitstralende pijn.
+
+APPLE GEZONDHEID – EENMALIGE OPDRACHT
+De iPhone registreert stappen zelf. De webapp heeft geen HealthKit-toegang en kan niet zelfstandig achtergrondmetingen ophalen. Gebruik Apple Opdrachten (Shortcuts) voor overdracht. De onderstaande handmatige configuratie is niet op jouw iPhone getest; benamingen en beschikbaarheid kunnen per iOS-versie verschillen.
+1. Open Gezondheid en controleer of Stappen data bevat. Bij ontbrekende data controleer Privacy en beveiliging > Beweging en conditie. Draag de telefoon bij je. Voor echte slaapduur heb je een geschikte gegevensbron nodig, bijvoorbeeld een Apple Watch of compatibele slaapapp. Een slaapschema is geen gemeten slaapduur.
+2. Open Opdrachten > +, noem de opdracht exact SIXPACK Gezondheid.
+3. Voeg Huidige datum toe en daarna Formatteer datum, aangepast formaat yyyy-MM-dd. Bewaar als variabele Dag (of gebruik de magic variable).
+4. Voeg Zoek gezondheidsgegevens / Find Health Samples toe: type Stappen, begindatum vandaag, bron uitsluitend je iPhone (indien filter beschikbaar; geen overlappende Watch-data meetellen). Geen limiet. Voeg Haal details van gezondheidsgegevens op toe (waarde indien nodig), dan Bereken statistieken > Som. Bewaar als Stappen. Bij geen records laat waarde leeg; niet automatisch nul invullen. Gebruik getallen zonder duizendtalscheiding.
+5. Voeg Tekst toe met deze inhoud, waarbij je Dag en Stappen vervangt door de bijbehorende variabelen, niet letterlijk de namen:
+S6HEALTH;Dag;Stappen;;;;;
+6. Voeg Kopieer naar klembord toe. Voer de opdracht uit, geef toestemming voor het lezen van Gezondheid. Ga terug naar de geïnstalleerde SIXPACK-app, open Apple Gezondheid > Gegevens importeren > Plak uit klembord. Als klembordtoegang geweigerd is, plak de tekst in het veld en tik Importeer. Vergelijk het resultaat met Gezondheid. Herhaalde import op dezelfde datum vervangt de betreffende totalen, telt ze niet dubbel.
+7. Optioneel: via Opdrachten > Automatisering > Tijdstip, bijvoorbeeld dagelijks 22:30 > Voer onmiddellijk uit indien beschikbaar > voer SIXPACK Gezondheid uit. Dit verzamelt het dagtotaal en kopieert het naar het klembord, maar importeert niet gegarandeerd in de webapp zolang die gesloten is. De opdracht kan bij vergrendeld toestel of wegens toestemming mislukken. Test eerst handmatig. Je kunt later op de avond opnieuw importeren voor het bijgewerkte totaal.
+8. Uitbreiden: het vaste tekstformaat is S6HEALTH;datum;stappen;afstand_km;slaap_uren;actieve_kcal;hartslag_bpm;gewicht_kg . Optionele velden mogen leeg zijn. Voeg alleen betrouwbare dagtotalen toe, met juiste eenheden. Gebruik voor stappen/afstand/energie één bron per type; voor slaap alleen echte slaapintervallen (geen bedtijd optellen), hartslag bijvoorbeeld een daggemiddelde, gewicht laatste meting. Ontbrekende data blijft leeg. De app ondersteunt ook JSON, bijv. {"date":"2026-12-26","steps":6200,"distance":4.3}. Dit is voorbeelddata, geen echte meting.
+9. Experimentele directe overdracht: URL-codeer de volledige tekst van stap 5, voeg die toe achter https://z6wjvg5f5f-lab.github.io/project-sixpack/#health= en laat Opdrachten de URL openen. Een URL-fragment gaat niet mee in HTTP-verzoeken, maar kan wel tijdelijk in browsergeschiedenis staan. De app verwijdert het na import. Safari kan een ander opslaggebied gebruiken dan je geïnstalleerde webapp: controleer dit voordat je automatiseert. Gebruik anders de klembordroute. Geen gezondheidsgegevens in queryparameters of publieke bestanden plaatsen.
+
+ALTERNATIEF: APPLE GEZONDHEID XML-EXPORT
+Gezondheid > profielfoto > Exporteer alle gezondheidsgegevens. Bewaar de ZIP privé, pak uit in Bestanden en kies export.xml in SIXPACK. Het XML-bestand wordt alleen lokaal verwerkt (limiet 80 MB, afgelopen 31 dagen). Kies een bron per meettype. Bij grote exports kan iPhone-geheugen onvoldoende zijn. De berekening is een schatting en reproduceert Apples ontdubbeling van meerdere bronnen niet; slaapintervallen worden per einddatum samengevoegd. Vergelijk met de officiële totalen.
+
+FUNCTIES
+Week 0, 36 geplande trainingen, herhaalbare 12-wekenblokken, Tunturi calculator, AI-camera voor drie oefeningen, timers, stemcoach, YouTube-links. Nieuw: dashboard, XP zonder straf voor rust, dagcheck, voedingsdagboek, vochtregistratie, boodschappenlijst, lichaamsmetingen, grafieken, optionele lokale foto's, import van gezondheidsgegevens en volledige JSON-export zonder foto's. Geen automatische calorieherkenning, geen directe achtergrondsync en geen native iOS-app. Persoonlijke gegevens worden niet in publieke GitHub-code opgenomen. Upload nooit je eigen export of foto's naar GitHub.
