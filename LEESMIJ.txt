@@ -1,8 +1,10 @@
-PROJECT SIXPACK 2.0 — installatie
-1. Maak gratis een GitHub-account aan op github.com.
-2. Maak een nieuwe openbare repository, bijvoorbeeld project-sixpack. Upload alle bestanden uit deze ZIP (niet de ZIP zelf) naar de hoofdmap. Commit changes.
-3. Open Settings > Pages. Kies Deploy from a branch, main, / (root), Save. Wacht tot GitHub de HTTPS-link toont.
-4. Open die link op je iPhone in Safari. Deel > Zet op beginscherm > Voeg toe.
-5. Start een training, zet de camera aan en geef toestemming. De eerste AI-download vereist internet. Bij problemen gebruik je de handmatige teller.
-
-De openbare repository bevat alleen appcode en een algemeen beginnersprofiel; pas geen persoonlijke gegevens in de openbare broncode aan. Metingen worden lokaal bewaard, niet naar GitHub gestuurd. Exporteer regelmatig een backup. De app kan offline openen na caching; AI-model en YouTube vereisen mogelijk internet. YouTube kan de camera onderbreken wanneer je van app wisselt. Stem en muziek tegelijk zijn niet gegarandeerd. Camera wordt gestopt bij verlaten van de app. AI telt squat, shoulder press en bridge op basis van gewrichtshoeken; andere oefeningen zijn handmatig. Dit is geen medische houdingscontrole. De code is syntactisch gecontroleerd, niet op een echte iPhone of met live model getest. De opbouw is bewust conservatief: maximaal twee sets, vanaf week 5 zelf geleidelijk weerstand verhogen indien pijnvrij en voldoende reserve. De timer is een richttijd, geen opdracht om sneller te bewegen. Bij toenemende pijn stoppen.
+PROJECT SIXPACK 2.1 – TUNTURI EDITION
+UPDATE ZONDER LOVABLE
+1. Maak eerst een export in je bestaande app (Persoonlijke gegevens > Exporteer voortgang).
+2. Open dezelfde GitHub repository en upload alle bestanden in dit pakket naar dezelfde map als index.html. Commit de wijzigingen. Behoud repository, branch en websiteadres; maak geen nieuwe repository.
+3. Wacht tot GitHub Pages de nieuwe commit heeft verwerkt. Sluit de webapp en open opnieuw terwijl je online bent. De kop toont 2.1 TUNTURI EDITION. Zo nodig open je het adres opnieuw in Safari. Wis websitegegevens niet: daarmee kan je je voortgang kwijtraken.
+4. Test camera, stem, timer en herhalingsteller op je eigen iPhone. Camera vereist HTTPS, toestemming en internet voor het eerste laden van het AI-model.
+De bestaande opslagkeys sixpack-history en sixpack-measure blijven gelijk. Oude sessies zonder block worden als blok 1 gelezen. Opslag is browser-/apparaatgebonden; Safari en geïnstalleerde PWA kunnen verschillende opslag hebben. De export is een leesbare backup (geen importfunctie).
+Tunturi calculator: standaard 2 x 1,25 kg en 4 x 1,5 / 2 / 2,5 kg. Controleer je eigen voorraad. Weeg de lege opstelling incl. sluitingen; voer het juiste gewicht in. De calculator geeft een combinatie op of onder het doel en controleert aantallen, maar niet draagvermogen, fysieke pasvorm of veilige uitvoering. Volg de handleiding.
+Lichte modus: één ronde, minder herhalingen, max. 20 minuten, geen verplichte gewichten. Stop bij toenemende of uitstralende pijn. AI is geen medische beoordeling. Bij 36 afgeronde sessies kun je na evaluatie een nieuw blok starten. Geen automatische verhoging zonder jouw beoordeling.
+Geen betaalde diensten, geen database. MediaPipe model wordt extern geladen; beelden worden niet geüpload door de app. YouTube opent extern. Gelijktijdige muziek is afhankelijk van iOS.
