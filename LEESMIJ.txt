@@ -1,10 +1,10 @@
-PROJECT SIXPACK 3.0 – PERSONAL LIFESTYLE COACH
+PROJECT SIXPACK 3.1 – PERSONAL LIFESTYLE COACH
 Startdatum: 26 december 2026. Zonder Lovable, geen betaalde server.
 
 UPDATE VAN JE BESTAANDE SITE
 1. Exporteer eerst de voortgang in versie 2.1 (Persoonlijke gegevens > Exporteer voortgang).
 2. Pak de zip uit. Upload ALLE appbestanden naar dezelfde bestaande GitHub-repository project-sixpack, dezelfde map/branch. Gebruik Add file > Upload files > Commit changes. Maak geen nieuwe repository. .nojekyll is verborgen (Cmd+Shift+punt in Finder); dit bestand staat al in je oude repository.
-3. Open na de Pages-deployment dezelfde URL opnieuw: https://z6wjvg5f5f-lab.github.io/project-sixpack/. De kop toont 3.0 LIFESTYLE COACH. Sluit de PWA volledig af en open opnieuw terwijl je online bent. Wis géén websitegegevens: daarmee kun je voortgang verliezen.
+3. Open na de Pages-deployment dezelfde URL opnieuw: https://z6wjvg5f5f-lab.github.io/project-sixpack/. De kop toont 3.1 LIFESTYLE COACH. Sluit de PWA volledig af en open opnieuw terwijl je online bent. Wis géén websitegegevens: daarmee kun je voortgang verliezen.
 4. Bewaar een nieuwe volledige export via Resultaten. Bestaande opslagkeys zijn behouden; een export is een backupbestand, geen herstel/importfunctie. Safari en geïnstalleerde PWA kunnen verschillende opslag hebben.
 5. Test Week 0, timer, AI-camera en Nederlandse stem op je iPhone. Camera vereist HTTPS, toestemming en internet voor het eerste laden van MediaPipe. AI is geen medische beoordeling. Stop bij toenemende of uitstralende pijn.
 
@@ -26,3 +26,7 @@ Gezondheid > profielfoto > Exporteer alle gezondheidsgegevens. Bewaar de ZIP pri
 
 FUNCTIES
 Week 0, 36 geplande trainingen, herhaalbare 12-wekenblokken, Tunturi calculator, AI-camera voor drie oefeningen, timers, stemcoach, YouTube-links. Nieuw: dashboard, XP zonder straf voor rust, dagcheck, voedingsdagboek, vochtregistratie, boodschappenlijst, lichaamsmetingen, grafieken, optionele lokale foto's, import van gezondheidsgegevens en volledige JSON-export zonder foto's. Geen automatische calorieherkenning, geen directe achtergrondsync en geen native iOS-app. Persoonlijke gegevens worden niet in publieke GitHub-code opgenomen. Upload nooit je eigen export of foto's naar GitHub.
+
+VOEDING IMPORTEREN (3.1)
+Kopieer uitsluitend je eigen coach-overzicht S6FOOD uit de privéchat. Open Sixpack > Voeding > Importeer voedingslog van je coach > Plak & importeer voeding. Als de iPhone klembordtoegang weigert, plak de tekst handmatig in het veld en tik Importeer gegevens. Het is een lokaal dagoverzicht; er is geen server of automatische synchronisatie. Herhaalde import met dezelfde datum en maaltijd-ID werkt dezelfde maaltijd bij. Handmatige maaltijden met exact dezelfde naam en categorie worden overgeslagen; andere handmatige items blijven staan. Water is een optioneel dagtotaal; het hoogste bestaande of geïmporteerde totaal blijft bewaard. De waarden zijn schattingen. Geen persoonlijke gegevens in GitHub uploaden.
+Fictief voorbeeld: {"type":"S6FOOD","date":"2026-01-01","meals":[{"id":"lunch-1","meal":"Lunch","text":"Voorbeeldmaaltijd","kcal":400,"protein":20}],"waterMl":250}

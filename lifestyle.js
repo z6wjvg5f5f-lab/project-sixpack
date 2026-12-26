@@ -27,13 +27,67 @@ function graph(host,title,values,unit){let box=el('div');box.className='lifePane
 function render(){const t=day(),h=getDay(),c=db.checks[t],hist=read('sixpack-history',[]),practice=read('sixpack-practice',[]),meas=read('sixpack-measure',[]);let cards=$('s6cards');cards.replaceChildren();for(const [label,val] of [['Stappen',num(h.steps)],['Afstand',num(h.distance,' km')],['Slaap',num(h.sleep,' uur')],['Actieve energie',num(h.activeKcal,' kcal')],['Hartslag (import)',num(h.heart,' bpm')],['Gewicht (import)',num(h.weight,' kg')]]){let a=el('article');a.append(el('small',label),el('strong',val));cards.append(a)}
 let completed=new Set(hist.filter(x=>x.complete).map(x=>(x.block??0)+':'+x.session));let practiceDays=new Set(practice.filter(x=>x.complete).map(x=>dateKey(new Date(x.date))));let xp=completed.size*100+practiceDays.size*50+Object.keys(db.food).filter(d=>db.food[d].length).length*25+Object.keys(db.checks).length*15+Object.keys(db.rest).filter(d=>db.rest[d]).length*25+Object.keys(db.body).length*25;let level=1+Math.floor(xp/500);$('s6xp').textContent='Level '+level+' · '+xp+' XP · '+(500-xp%500)+' tot volgend level';$('s6level').value=xp%500;$('s6awards').textContent=[completed.size?'🏅 Eerste training':'Eerste training: nog te behalen',practiceDays.size?'🛡 Techniekstarter':'',completed.size>=36?'🏆 12-wekenheld':'',Object.keys(db.rest).length?'✓ Herstel telt mee':''].filter(Boolean).join(' · ');
 $('s6coach').textContent=t<START?'Morgen begint je missie. Vandaag kun je de app testen.':c?.back==='bad'?'Stel de training uit en laat je klachten beoordelen.':c?.energy==='1'?'Vandaag is herstel ook vooruitgang.':c?.work==='heavy'||c?.back==='mild'||c?.sleepq==='poor'?'Kies eventueel Week 0 of een lichte training. Techniek gaat voor.':'Klaar voor een nieuwe dag? Kies een haalbare training of geplande rust.';
-let meals=db.food[t]||[],water=db.water[t]||0;let kcal=meals.filter(m=>m.kcal!==null),prot=meals.filter(m=>m.protein!==null);$('s6foodtotal').textContent=meals.length+' registraties · '+(kcal.length?num(kcal.reduce((s,m)=>s+m.kcal,0),' kcal (ingevoerd)'):'Geen kcal ingevuld')+' · '+(prot.length?num(prot.reduce((s,m)=>s+m.protein,0),' g eiwit (ingevoerd)'):'Geen eiwit ingevuld')+' · '+num(water,' ml water');let fl=$('s6foodlog');fl.replaceChildren();meals.forEach((m,i)=>{let r=el('div');r.className='s6list';r.append(el('span',m.meal+': '+m.text),btn('Wis',()=>{db.food[t].splice(i,1);persist();render()}));fl.append(r)});if(water)fl.append(btn('Laatste glas ongedaan maken',()=>{db.water[t]=Math.max(0,water-250);persist();render()}));
+let meals=db.food[t]||[],water=db.water[t]||0;let kcal=meals.filter(m=>m.kcal!==null),prot=meals.filter(m=>m.protein!==null);$('s6foodtotal').textContent=meals.length+' registraties · '+(kcal.length?num(kcal.reduce((s,m)=>s+m.kcal,0),' kcal (ingevoerd)'):'Geen kcal ingevuld')+' · '+(prot.length?num(prot.reduce((s,m)=>s+m.protein,0),' g eiwit (ingevoerd)'):'Geen eiwit ingevuld')+' · '+num(water,' ml water');let fl=$('s6foodlog');fl.replaceChildren();meals.forEach((m,i)=>{let r=el('div');r.className='s6list';r.append(el('span',m.meal+': '+m.text+(m.kcal!=null?' · '+(m.coachId?'± ':'')+num(m.kcal,' kcal'):'')+(m.protein!=null?' · '+(m.coachId?'± ':'')+num(m.protein,' g eiwit'):'')),btn('Wis',()=>{db.food[t].splice(i,1);persist();render()}));fl.append(r)});if(water)fl.append(btn('Laatste glas ongedaan maken',()=>{db.water[t]=Math.max(0,water-250);persist();render()}));
 let host=$('s6graphs');host.replaceChildren();let days=Object.entries(db.health).sort(([a],[b])=>a.localeCompare(b));for(const [k,label,unit] of [['steps','Stappen',''],['sleep','Slaap',' u'],['distance','Loopafstand',' km'],['weight','Gewicht (Apple Gezondheid)',' kg']])graph(host,label,days.map(([d,v])=>({d:d.slice(5),v:v[k]})),unit);graph(host,'Gewicht (eigen metingen)',meas.map(m=>({d:m.date,v:Number(m.weight)})),' kg');graph(host,'Buikomtrek',meas.filter(m=>m.waist).map(m=>({d:m.date,v:Number(m.waist)})),' cm');for(const [k,n] of [['chest','Borstomtrek'],['arm','Bovenarm']])graph(host,n,Object.entries(db.body).sort().map(([d,v])=>({d:d.slice(5),v:v[k]})),' cm');let logs=read('sixpack-loads',[]);for(const [k,n] of [['squat','Goblet squat'],['pressfloor','Floor press'],['row','Dumbbell row']])graph(host,n,logs.filter(l=>l.key===k&&Number.isFinite(l.load)&&!l.light&&['easy','good'].includes(l.effort)).map(l=>({d:dateKey(new Date(l.date)).slice(5),v:l.load})),' kg');
 let photos=$('s6photos');photos.className='s6photogrid';photos.replaceChildren();db.photos.forEach((p,i)=>{let a=el('div'),img=el('img');img.className='s6photo';img.src=p.data;img.alt='Privé voortgangsfoto '+p.date;a.append(el('small',p.date),img,btn('Verwijder',()=>{db.photos.splice(i,1);persist();render()}));photos.append(a)});}
 $('s6check').onclick=()=>{let t=day();let c={energy:$('s6energy').value,work:$('s6work').value,back:$('s6back').value,sleepq:$('s6sleepq').value};db.checks[t]=c;persist();$('pain').value=c.back;$('light').checked=c.work==='heavy'||c.energy==='1'||c.energy==='2'||c.back==='mild'||c.sleepq==='poor';status(c.back==='bad'?'Training uitstellen.':c.energy==='1'?'Overweeg een hersteldag.':'Dagcheck opgeslagen en trainingsopties aangepast.');render()};
 $('s6rest').onclick=()=>{db.rest[day()]=true;persist();render();status('Hersteldag geregistreerd. Geen straf voor rust.')};
 $('s6addfood').onclick=()=>{let text=$('s6food').value.trim();if(!text||!$('s6kcal').checkValidity()||!$('s6protein').checkValidity())return;let t=day();(db.food[t]??=[]).push({meal:$('s6meal').value,text,kcal:$('s6kcal').value===''?null:Number($('s6kcal').value),protein:$('s6protein').value===''?null:Number($('s6protein').value)});persist();for(const k of ['s6food','s6kcal','s6protein'])$(k).value='';render()};
 $('s6water').onclick=()=>{let t=day();db.water[t]=(db.water[t]||0)+250;persist();render()};
+/* Private, local Coach import. Stable IDs make repeat imports idempotent. */
+const foodImportStatus=t=>{$('s6foodimportstatus').textContent=t};
+function parseCoachFood(raw){
+  if(typeof raw!=='string'||raw.length>50000)throw Error('Importtekst ontbreekt of is te groot.');
+  const cleaned=raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  const data=JSON.parse(cleaned);
+  if(!data||data.type!=='S6FOOD'||!validDate(data.date)||!Array.isArray(data.meals)||data.meals.length>50)throw Error('Gebruik het S6FOOD-overzicht van je coach, met datum en maaltijden.');
+  const ids=new Set(), allowed=new Set(['Ontbijt','Lunch','Avondeten','Tussendoor']);
+  function optionalNumber(n,max,label){
+    if(n===undefined||n===null)return null;
+    if(typeof n!=='number'||!Number.isFinite(n)||n<0||n>max)throw Error('Ongeldige '+label+'.');
+    return Math.round(n*10)/10;
+  }
+  const meals=data.meals.map(m=>{
+    if(!m||typeof m.id!=='string'||!/^[a-zA-Z0-9_-]{1,60}$/.test(m.id)||ids.has(m.id)||!allowed.has(m.meal)||typeof m.text!=='string'||!m.text.trim()||m.text.trim().length>160)throw Error('Onvolledige of dubbele maaltijd in het overzicht.');
+    ids.add(m.id);
+    return {coachId:m.id,meal:m.meal,text:m.text.trim(),kcal:optionalNumber(m.kcal,4000,'calorieën'),protein:optionalNumber(m.protein,250,'eiwit')};
+  });
+  const waterMl=optionalNumber(data.waterMl,10000,'waterhoeveelheid');
+  if(!meals.length&&waterMl===null)throw Error('Geen maaltijden of water om te importeren.');
+  return {date:data.date,meals,waterMl};
+}
+function importCoachFood(raw){
+  try{
+    const data=parseCoachFood(raw), old=db.food[data.date]??[], current=old.slice();
+    let added=0, updated=0, skipped=0;
+    const normal=s=>String(s??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl-NL');
+    for(const meal of data.meals){
+      const importedIndex=current.findIndex(m=>m.coachId===meal.coachId);
+      if(importedIndex>=0){
+        if(JSON.stringify(current[importedIndex])===JSON.stringify(meal))skipped++;
+        else{current[importedIndex]={...current[importedIndex],...meal};updated++}
+      }else if(current.some(m=>!m.coachId&&m.meal===meal.meal&&normal(m.text)===normal(meal.text))){
+        skipped++;
+      }else{current.push(meal);added++}
+    }
+    const previousWater=Number(db.water[data.date])||0;
+    const newWater=data.waterMl===null?previousWater:Math.max(previousWater,data.waterMl);
+    const next={...db,food:{...db.food,[data.date]:current},water:{...db.water}};
+    if(data.waterMl!==null)next.water[data.date]=newWater;
+    if(!save(key,next)){foodImportStatus('Opslag mislukt. Er is niets geïmporteerd.');return false}
+    db=next;render();$('s6foodpaste').value='';
+    const waterMessage=data.waterMl===null?'':newWater>previousWater?' · waterdagtotaal bijgewerkt.':' · bestaand waterdagtotaal behouden.';
+    foodImportStatus(data.date+': '+added+' toegevoegd, '+updated+' bijgewerkt, '+skipped+' al aanwezig.'+waterMessage+(data.date!==day()?' Eerdere datum opgeslagen.':''));
+    return true;
+  }catch(e){foodImportStatus('Import niet gelukt: '+(e instanceof SyntaxError?'kopieer het volledige S6FOOD-overzicht.':e.message));return false}
+}
+$('s6foodimport').onclick=()=>importCoachFood($('s6foodpaste').value);
+$('s6foodclipboard').onclick=async()=>{
+  let t;
+  try{t=await navigator.clipboard.readText()}catch{foodImportStatus('Klembord niet toegankelijk. Plak het overzicht in het veld en tik Importeer.');return}
+  $('s6foodpaste').value=t;importCoachFood(t);
+};
+
 for(const item of ['Kwark / sojayoghurt','Havermout','Fruit','Volkorenbrood','Eieren / hummus','Groenten','Aardappelen / zilvervliesrijst','Kip / vis / peulvruchten','Ongezouten noten']){let l=el('label'),c=el('input');c.type='checkbox';c.checked=!!db.shopping[item];c.onchange=()=>{db.shopping[item]=c.checked;persist()};l.append(c,document.createTextNode(' '+item));$('s6shopping').append(l)}
 $('s6measure').onclick=()=>{let a=$('s6chest'),b=$('s6arm');if(!a.checkValidity()||!b.checkValidity()||(!a.value&&!b.value))return;let t=day();db.body[t]={...db.body[t],...(a.value?{chest:Number(a.value)}:{}),...(b.value?{arm:Number(b.value)}:{})};persist();render()};
 $('s6photo').onchange=()=>{let f=$('s6photo').files[0];if(!f)return;if(db.photos.length>=12){status('Maximaal 12 foto’s. Verwijder er eerst één.');return}let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{try{let c=document.createElement('canvas'),s=Math.min(1,640/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);db.photos.push({date:day(),data:c.toDataURL('image/jpeg',.65)});if(!persist())db.photos.pop();render()}finally{URL.revokeObjectURL(u);$('s6photo').value=''}};im.onerror=()=>{URL.revokeObjectURL(u);status('Fotoformaat niet ondersteund. Kies JPEG of PNG.')};im.src=u};
